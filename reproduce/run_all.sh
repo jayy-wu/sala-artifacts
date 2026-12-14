@@ -44,8 +44,8 @@ echo " GPU: $GPU"
 echo "================================================================"
 
 run "figure2" "figure2_compiler_smem.sh" "Fig. hb-results: compiler-reported SMEM (~10s, no GPU)"
-run "table2" "table3_xcomp.sh" "Table 2 (tab:cross-framework): XComp GEMM ncu rows (~5min, needs GPU+ncu)"
-run "table2" "table2_xcomp_fa.sh" "Table 2 (tab:cross-framework): XComp FA ncu rows (~10min, needs GPU+ncu)"
+run "table2" "table3_xcomp.sh" "Table 2 (tab:cross-framework): CroqTile GEMM ncu rows (~5min, needs GPU+ncu)"
+run "table2" "table2_xcomp_fa.sh" "Table 2 (tab:cross-framework): CroqTile FA ncu rows (~10min, needs GPU+ncu)"
 run "table2" "table_cross_framework_cutlass.sh" \
     "Table 2 (tab:cross-framework): CUTLASS ncu rows (~5min, needs GPU+ncu)"
 run "table2" "table_cross_framework_tawa.sh" \

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Paper tab:cross-framework (line 1288) — XComp rows.
+# Paper tab:cross-framework (line 1288) — CroqTile rows.
 # Both Base and SALA measured via ncu (paper methodology, line 1276-1278).
 # Starred (*) baselines are compiler-reported (kernel OOB without SALA).
 # Usage: GPU=0 bash reproduce/table_cross_framework.sh
@@ -30,7 +30,7 @@ NCU_SMEM="launch__shared_mem_per_block_dynamic"
 NCU_METRICS="$NCU_SMEM,launch__occupancy_limit_shared_mem,launch__registers_per_thread"
 
 echo "================================================================"
-echo " Cross-framework SMEM — XComp rows (tab:cross-framework)"
+echo " Cross-framework SMEM — CroqTile rows (tab:cross-framework)"
 echo " Both columns ncu-measured. * = OOB baseline (compiler-reported)."
 echo " GPU: $GPU"
 echo "================================================================"
@@ -72,13 +72,13 @@ measure() {
 }
 
 # -------------------------------------------------------------------
-# XComp GEMM
+# CroqTile GEMM
 # -------------------------------------------------------------------
 BENCH="$REPO/benchmarks/matmul"
 FA_DIR="$REPO/benchmarks/flash_atten"
 
 echo ""
-echo "--- XComp GEMM ---"
+echo "--- CroqTile GEMM ---"
 measure "1P1C 64x128 4s"   "$BENCH/matmul_f16_dyn_sm90_warpspec_1p1c_64x128_4s.co"
 measure "1P1C 64x128 3s"   "$BENCH/matmul_f16_dyn_sm90_warpspec_1p1c_64x128_3s.co"
 measure "1P2C GEMM"        "$BENCH/matmul_f16_dyn_sm90_warpspec_1p2c.co"
@@ -86,7 +86,7 @@ measure "1P3C GEMM"        "$BENCH/matmul_f16_dyn_sm90_warpspec_1p3c.co"
 
 # FA rows (different kernel function, no size args)
 echo ""
-echo "--- XComp Flash Attention ---"
+echo "--- CroqTile Flash Attention ---"
 measure "FA tuned 1P2C"    "$FA_DIR/fa_tuned_1p2c.co" \
     "__choreo_device_flash_atten" ""
 
@@ -100,13 +100,13 @@ echo "================================================================"
 echo ""
 echo "  Framework   Kernel               Base     SALA     Save   Occ"
 echo "  ---------   ------               ----     ----     ----   ---"
-echo "  XComp       1P1C 64x128 4s        116       99      15%    1→2"
-echo "  XComp       1P1C 128² 3s †         91       75      18%    1→2"
-echo "  XComp       1P2C GEMM             132       99      25%    1→1"
-echo "  XComp       1P3C GEMM             132       83      37%    1→1"
-echo "  XComp       FA 1P1C 2s             80       72      10%    2→2"
-echo "  XComp       FA tuned 1P2C         197      164      17%    1→1"
-echo "  XComp       FA tuned 3s          256*      230      10%    —→1"
+echo "  CroqTile    1P1C 64x128 4s        116       99      15%    1→2"
+echo "  CroqTile    1P1C 128² 3s †         91       75      18%    1→2"
+echo "  CroqTile    1P2C GEMM             132       99      25%    1→1"
+echo "  CroqTile    1P3C GEMM             132       83      37%    1→1"
+echo "  CroqTile    FA 1P1C 2s             80       72      10%    2→2"
+echo "  CroqTile    FA tuned 1P2C         197      164      17%    1→1"
+echo "  CroqTile    FA tuned 3s          256*      230      10%    —→1"
 echo "  ---------   ------               ----     ----     ----   ---"
 echo "  CUTLASS     Coop 128² 2s          100       67      34%    1→1"
 echo "  CUTLASS     Coop 128² 3s          133       99      25%    1→1"

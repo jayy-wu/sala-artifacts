@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Table 2 (tab:cross-framework) XComp FA rows — ncu-measured SMEM + correctness
+# Table 2 (tab:cross-framework) CroqTile FA rows — ncu-measured SMEM + correctness
 # (~10 min, needs GPU + ncu). The GEMM rows are table3_xcomp.sh; the CUTLASS
 # and Tawa rows are the table_cross_framework_*.sh scripts.
 # Usage: GPU=0 bash reproduce/table2_xcomp_fa.sh

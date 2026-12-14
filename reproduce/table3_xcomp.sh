@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Table 2 (tab:cross-framework) XComp GEMM rows: ncu-measured shared memory
+# Table 2 (tab:cross-framework) CroqTile GEMM rows: ncu-measured shared memory
 # on hardware (~5 min, needs GPU+ncu). Also prints occupancy-limit and
 # register counts plus the ncu-measured Act. column (sm__warps_active) for
 # Table 3 (tab:occupancy): GEMM rows at the kernels' default 2048^3

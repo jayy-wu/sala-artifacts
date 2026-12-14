@@ -2,16 +2,20 @@
 
 This repository contains the complete artifact for the paper: the
 compiler, the kernels, and one-command reproduction scripts for every
-XComp statistic in Figure 2, Table 2 (cross-framework), Table 3
+CroqTile statistic in Figure 2, Table 2 (cross-framework), Table 3
 (occupancy), Figure 3 (throughput), and Table 4 (ablation). A fresh
 clone on an H100/H800 reproduces all compiler-reported and
 `ncu`-measured shared-memory values exactly, plus register counts and
-occupancy. Every XComp kernel passes its CPU-reference correctness
+occupancy. Every CroqTile kernel passes its CPU-reference correctness
 check in both modes; the Tawa rows are checked against fp32 torch
 references (GEMM matmul; FMHA causal attention) and the CUTLASS rows
 against a sampled fp32 reference — see §2.3/§2.4 for the verification
 and §6.3 for the one documented limit (the CUTLASS union under
 persistent multi-tile scheduling).
+
+> **Naming.** The compiler is **CroqTile**; the artifact-evaluation snapshot
+> (commit `e280b36`, Zenodo v4) still refers to it by its submission pseudonym,
+> **XComp**.
 
 | Requirement | Value |
 |---|---|
@@ -124,7 +128,7 @@ correctness check (Test Passed in both modes) — the paper's
 
 ### 1.4 Verification (correctness)
 
-Every **executed** XComp kernel (items 1–4, 7–9) passes its harness's
+Every **executed** CroqTile kernel (items 1–4, 7–9) passes its harness's
 independent CPU-reference check in both modes (`--no-sala` and SALA).
 Items 5 and 6 are HB-analyzer *models* (`hb_analyzer/`, a standalone
 stdlib-only Python tool) — they are static-analysis results, not
@@ -148,20 +152,20 @@ it before concluding.
 
 ## 2. Table 2 (tab:cross-framework) — ncu Hardware Validation (~30 min, needs GPU+ncu)
 
-The paper's table has three framework parts — XComp, CUTLASS, Tawa.
+The paper's table has three framework parts — CroqTile, CUTLASS, Tawa.
 All rows are `ncu`-measured (`launch__shared_mem_per_block_dynamic`)
 except the starred baselines (which cannot launch).
 
 ```bash
 GPU=0 bash reproduce/run_all.sh table2    # the whole Table 2, one command
 # per-family pieces:
-GPU=0 bash reproduce/table3_xcomp.sh               # XComp GEMM rows (~5 min)
-GPU=0 bash reproduce/table2_xcomp_fa.sh            # XComp FA rows (~10 min)
+GPU=0 bash reproduce/table3_xcomp.sh               # CroqTile GEMM rows (~5 min)
+GPU=0 bash reproduce/table2_xcomp_fa.sh            # CroqTile FA rows (~10 min)
 GPU=0 bash reproduce/table_cross_framework_cutlass.sh   # CUTLASS rows
 GPU=0 bash reproduce/table_cross_framework_tawa.sh      # Tawa rows
 ```
 
-### 2.1 XComp — GEMM rows
+### 2.1 CroqTile — GEMM rows
 
 | Row | Base KB (ncu) | SALA KB (ncu) | Paper |
 |---|---|---|---|
@@ -174,7 +178,7 @@ GPU=0 bash reproduce/table_cross_framework_tawa.sh      # Tawa rows
 The script also prints occupancy limits, register counts, and
 active-warp percentages (see §3).
 
-### 2.2 XComp — FA rows (incl. correctness)
+### 2.2 CroqTile — FA rows (incl. correctness)
 
 | Row | Base KB (ncu) | SALA KB (ncu) | Paper | Correctness |
 |---|---|---|---|---|
@@ -292,7 +296,7 @@ unchanged by the barrier.
 
 **Prototype scope of the Tawa pass.** The fork's SALA pass is a ~50-LOC
 prototype of the interference refinement, not the production analysis
-(XComp, §0): it treats aref pipeline buffers and non-aref warp-group
+(CroqTile, §0): it treats aref pipeline buffers and non-aref warp-group
 buffers as phase-disjoint and compacts the latter to offset 0. Two limits
 matter if you reuse it:
 
@@ -508,7 +512,7 @@ Tawa rows (register-bound; SMEM/occupancy are unchanged).
 Correctness coverage differs per family, and the scripts say so
 explicitly rather than printing a blanket verdict:
 
-- **XComp rows (Figures 2–3, Table 3 GEMM/FA, Table 4 conv)**: full
+- **CroqTile rows (Figures 2–3, Table 3 GEMM/FA, Table 4 conv)**: full
   CPU-reference checks, both modes (§1.4).
 - **CUTLASS rows**: the baseline is verified numerically at 2048³;
   the struct→union build is verified at 1024² (single work tile per
